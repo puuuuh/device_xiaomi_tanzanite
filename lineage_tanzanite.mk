@@ -32,8 +32,8 @@ PRODUCT_SYSTEM_DEVICE := tanzanite
 PRODUCT_GMS_CLIENTID_BASE := android-xiaomi
 
 PRODUCT_BUILD_PROP_OVERRIDES += \
-    BuildDesc="missi-user 16 BP2A.250605.031.A3 OS3.0.305.0.WOGMIXM release-keys" \
-    BuildFingerprint=Redmi/tanzanite_n_global/tanzanite:16/BP2A.250605.031.A3/OS3.0.305.0.WOGMIXM:user/release-keys \
+    BuildDesc="missi-user 17 CP2A.260605.016 OS4.0.1.0.XOGMIXM release-keys" \
+    BuildFingerprint=Xiaomi/missi/missi:17/CP2A.260605.016/OS4.0.1.0.XOGMIXM:user/release-keys \
     DeviceName=$(PRODUCT_SYSTEM_DEVICE) \
     DeviceProduct=$(PRODUCT_SYSTEM_NAME) \
     SystemDevice=$(PRODUCT_SYSTEM_DEVICE) \

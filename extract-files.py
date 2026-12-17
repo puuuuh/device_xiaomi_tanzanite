@@ -175,8 +175,6 @@ blob_fixups: blob_fixups_user_type = {
             'e1 03 1f aa e3 03 15 2a e8 70 00 94 bf 1a 00 71',
             'e1 03 1f aa e3 03 15 2a 1f 20 03 d5 bf 1a 00 71',
         ),
-    'vendor/bin/hw/android.hardware.wifi-service-lazy': blob_fixup()
-        .replace_needed('android.hardware.wifi-V3-ndk.so', 'android.hardware.wifi-V4-ndk.so'),
     'vendor/etc/init/v3avpud-64b.rc': blob_fixup()
         .regex_replace('v3avpud-64b', 'v3avpud'),
     # H.264 MV_EXT range: use 32-bit loads consistently
@@ -199,7 +197,9 @@ blob_fixups: blob_fixups_user_type = {
     ): blob_fixup()
        .replace_needed('libformatter.so', 'libformatter_mtk.so'),
     'vendor/etc/init/init.batterysecret.rc': blob_fixup()
-        .regex_replace('seclabel u:r:batterysecret:s0', 'seclabel u:r:vendor_batterysecret:s0')
+        .regex_replace('seclabel u:r:batterysecret:s0', 'seclabel u:r:vendor_batterysecret:s0'),
+    'vendor/etc/init/android.hardware.wifi-service-lazy-mtk.rc': blob_fixup()
+        .regex_replace('android\\.hardware\\.wifi-service-lazy', 'android\\.hardware\\.wifi-service-lazy-mtk')
 }  # fmt: skip
 
 module = ExtractUtilsModule(

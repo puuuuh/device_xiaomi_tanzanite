@@ -12,20 +12,14 @@ vendor/lib64/vendor.mediatek.hardware.apuware.utils@2.0.so
 vendor/lib64/vendor.mediatek.hardware.apuware.apusys-V5-ndk.so
 vendor/lib64/vendor.mediatek.hardware.apuware.utils-V1-ndk.so
 system_ext/lib64/vendor.mediatek.hardware.apuware.aiste-V1-ndk.so
-system_ext/lib64/vendor.mediatek.hardware.apuware.utils@1.0.so
 system_ext/lib64/vendor.mediatek.hardware.apuware.xrp@2.0.so
 system_ext/lib64/vendor.mediatek.hardware.apuware.apusys@2.0.so
 system_ext/lib64/vendor.mediatek.hardware.apuware.xrp-V1-ndk.so
 system_ext/lib64/vendor.mediatek.hardware.apuware.hmp@1.0.so
-system_ext/lib64/vendor.mediatek.hardware.apuware.xrp@1.0.so
-system_ext/lib64/vendor.mediatek.hardware.apuware.apusys@1.0.so
 system_ext/lib64/vendor.mediatek.hardware.apuware.apusys@2.1.so
 system_ext/lib64/libapuwareutils_v2.mtk.so
 system_ext/lib64/libapuwarexrp_v2.mtk.so
 system_ext/lib64/libapuwareapusys_v2.mtk.so
-system_ext/lib64/libapuwarexrp.mtk.so
-system_ext/lib64/libapuwareutils.mtk.so
-system_ext/lib64/libapuwareapusys.mtk.so
 system_ext/lib64/libapuwareaiste.mtk.so
 system_ext/lib64/libapuwarehmp.mtk.so
 
@@ -1467,6 +1461,11 @@ vendor/firmware/soc_fm_v1_patch.bin
 vendor/firmware/txpowerctrl.cfg
 vendor/firmware/wifi.cfg
 
+
+vendor/bin/hw/android.hardware.wifi-service-lazy:vendor/bin/hw/android.hardware.wifi-service-lazy-mtk
+vendor/etc/vintf/manifest/android.hardware.wifi-service.xml:vendor/etc/vintf/manifest/android.hardware.wifi-service-mtk.xml
+vendor/etc/init/android.hardware.wifi-service-lazy.rc:vendor/etc/init/android.hardware.wifi-service-lazy-mtk.rc
+
 # Gatekeeper
 vendor/bin/hw/android.hardware.gatekeeper-service.mitee
 vendor/etc/init/android.hardware.gatekeeper-service.mitee.rc
@@ -1685,7 +1684,7 @@ system_ext/lib64/libmvpuop25_mtk_nn.mtk.so
 system_ext/lib64/libmvpu_runtime_pub.mtk.so
 system_ext/lib64/libmvpu_pattern_25_pub.mtk.so
 system_ext/lib64/libmvpu_engine_30.mtk.so
-system_ext/lib64/libmvpu_runtime_builtin_25.mtk.so
+system_ext/lib64/libmvpu_runtime_builtin.mtk.so
 system_ext/lib64/libmvpuop25_mtk_cv.mtk.so
 system_ext/lib64/libmvpu_runtime_25_pub.mtk.so
 system_ext/lib64/libmvpu_clc_14_mvpu_utility_25.mtk.so
@@ -1694,7 +1693,6 @@ system_ext/lib64/libmvpu_runtime.mtk.so
 system_ext/lib64/libmvpu_engine_25.mtk.so
 system_ext/lib64/libmvpu_cic_ci_compiler.mtk.so
 system_ext/lib64/libmvpu_runtime_30.mtk.so
-system_ext/lib64/libmvpu_runtime_builtin.mtk.so
 system_ext/lib64/libmvpu_pattern_25.mtk.so
 system_ext/lib64/libmvpu_clc_mvpu_debuginfo.mtk.so
 system_ext/lib64/libmvpu_engine_pub.mtk.so
@@ -1711,6 +1709,7 @@ system_ext/lib64/libmvpu_clc_mvpu_utility.mtk.so
 system_ext/lib64/libmvpu_clc_14_mvpu_elf_25.mtk.so
 system_ext/lib64/libmvpu_pattern.mtk.so
 system_ext/lib64/libmvpu_cic_ci_compiler_25.mtk.so
+system_ext/lib64/libaed.so
 vendor/lib64/libvpu5.so
 vendor/lib64/libbwc.so
 vendor/lib64/libvcodec_oal.so
@@ -1960,6 +1959,7 @@ system_ext/etc/init/init.vtservice.rc
 system_ext/priv-app/ImsService/ImsService.apk
 system_ext/priv-app/MtkGbaService/MtkGbaService.apk
 system_ext/priv-app/MtkTelephonyAssist/MtkTelephonyAssist.apk
+system_ext/framework/mediatek-ims-common.jar
 system_ext/framework/mediatek-ims-base.jar;BOOT_JAR
 system_ext/framework/mediatek-telephony-base.jar;BOOT_JAR
 system_ext/framework/mediatek-ims-extension-plugin.jar
@@ -2059,7 +2059,7 @@ vendor/etc/init/init.wlan_drv.rc
 vendor/etc/vintf/manifest/CommandService.xml
 vendor/lib64/libforkexecwrap.so
 vendor/lib64/libifcutils_mtk.so
-vendor/lib64/libwifi-hal.so:vendor/lib64/libwifi-hal-mtk.so;FIX_SONAME
+vendor/lib64/libwifi-hal.so
 
 # MBrain
 vendor/bin/hw/vendor.mediatek.hardware.mbrain-service.mediatek
