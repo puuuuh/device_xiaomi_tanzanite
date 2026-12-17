@@ -286,10 +286,9 @@ $(call soong_config_set_bool,android_hardware_mediatek_usb,audio_accessory_suppo
 
 # Wifi
 PRODUCT_PACKAGES += \
-    android.hardware.wifi-service \
     wpa_supplicant \
+    wpa_supplicant.conf \
     hostapd \
-    libwifi-hal-wrapper:64 \
     wlan_assistant
 
 # Wifi configs
