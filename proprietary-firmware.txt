@@ -1,11 +1,11 @@
 # Firmware files
 dpm.img;AB
 gz.img;AB
-lk_fenrir.img:lk.img;AB|ff012f2bea4b4f2a602909dde7fb73984e21a74c
+lk_fenrir.img:lk.img;AB|99c5f3a3aa5d0811d032bf1ea8784b397a7547f7
 mcupm.img;AB
 md1img.img;AB
 pi_img.img;AB
-preloader_tanzanite.bin:preloader_raw.img;AB
+preloader_tanzanite.bin:preloader_raw.img;AB|69337077a45fe7e9537ce5e3b62fb1e911dd087e
 scp.img;AB
 spmfw.img;AB
 sspm.img;AB
