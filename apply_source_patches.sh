@@ -18,6 +18,7 @@ echo "========================================="
 PATCHES=(
     "system/core/ fastboot_lock_bypass.patch"
     "vendor/lineage/ kernel_manifest_yaalex.patch"
+    "frameworks/native/ 0003-libui-check-SMPTE-2094-50-support.patch"
 )
 
 for entry in "${PATCHES[@]}"; do
