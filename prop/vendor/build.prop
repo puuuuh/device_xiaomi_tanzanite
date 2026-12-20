@@ -459,7 +459,7 @@ ro.vendor.mtk_thin_md_telephony_support_mode=0
 
 ro.logd.kernel=false
 
-import /vendor/build_${ro.boot.product.hardware.sku}.prop
+import /vendor/etc/build_${ro.boot.product.hardware.sku}.prop
 # miodm_tanzanite end
 
 # ZRAM writeback

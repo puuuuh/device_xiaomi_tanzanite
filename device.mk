@@ -24,8 +24,8 @@ TARGET_SCREEN_HEIGHT := 1080
 TARGET_SCREEN_WIDTH := 2400
 
 # Security patch level
-VENDOR_SECURITY_PATCH := 2026-05-01
-BOOT_SECURITY_PATCH := 2026-05-01
+VENDOR_SECURITY_PATCH := 2026-12-05
+BOOT_SECURITY_PATCH := 2026-09-05
 
 PRODUCT_VENDOR_PROPERTIES += \
     ro.vendor.boot_security_patch=$(BOOT_SECURITY_PATCH)
@@ -378,7 +378,7 @@ include $(LOCAL_PATH)/vendor_logtag.mk
 
 # Sku properties
 PRODUCT_COPY_FILES += \
-    $(call find-copy-subdir-files,*,$(LOCAL_PATH)/sku/,$(TARGET_COPY_OUT_VENDOR)/)
+    $(call find-copy-subdir-files,build_*,$(LOCAL_PATH)/prop/vendor/,$(TARGET_COPY_OUT_VENDOR)/etc/)
 
 # Soong namespaces
 PRODUCT_SOONG_NAMESPACES += \
@@ -394,6 +394,7 @@ PRODUCT_SOONG_NAMESPACES += \
 
 # Shipping API Level
 PRODUCT_SHIPPING_API_LEVEL := 34
+BOARD_SHIPPING_API_LEVEL := 31
 
 # Speed profile services and wifi-service to reduce RAM and storage.
 PRODUCT_SYSTEM_SERVER_COMPILER_FILTER := speed-profile

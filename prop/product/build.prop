@@ -3,15 +3,10 @@
 ####################################
 ro.product.build.16k_page.enabled=false
 ro.product.page_size=4096
-ro.product.cpu.pagesize.max=16384
 ro.product.build.no_bionic_page_size_macro=true
 ####################################
 # from variable PRODUCT_PRODUCT_PROPERTIES
 ####################################
-# Removed by post_process_props.py because overridden by ro.miui.ui.version.code=816
-#ro.miui.ui.version.code?=15
-# Removed by post_process_props.py because overridden by ro.miui.ui.version.name=V816
-#ro.miui.ui.version.name?=V150
 ro.com.agoda.consumer.preload=/cust/etc/agoda.aid
 ro.zalo.tracking=/cust/etc/zalo_appchannel.in
 ro.zalo.tracking=/cust/etc/zalo_appchannel.in
