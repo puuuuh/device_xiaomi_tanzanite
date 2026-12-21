@@ -285,7 +285,9 @@ PRODUCT_PACKAGES += \
 $(call soong_config_set_bool,android_hardware_mediatek_usb,audio_accessory_supported,true)
 
 # Wifi
+$(call soong_config_set_bool,wpa_supplicant_8,wpa_supplicant_use_stub_lib,false)
 PRODUCT_PACKAGES += \
+    android.hardware.wifi-service \
     wpa_supplicant \
     wpa_supplicant.conf \
     hostapd \
