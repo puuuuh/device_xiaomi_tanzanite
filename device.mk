@@ -95,7 +95,6 @@ PRODUCT_PACKAGES += \
     chipinfo
 
 # Audio
-TARGET_EXCLUDES_AUDIOFX := true
 $(call soong_config_set_bool,android_hardware_audio,skip_speaker_layout_channel_mask_field,true)
 $(call soong_config_set,android_hardware_audio,run_64bit,true)
 PRODUCT_PACKAGES += \
@@ -103,7 +102,6 @@ PRODUCT_PACKAGES += \
     audio.bluetooth.default:64 \
     android.hardware.bluetooth.audio-impl:64 \
     android.hardware.bluetooth-service.mediatek
-
 
 PRODUCT_PACKAGES += \
     libaudiofoundation.vendor \
@@ -129,14 +127,14 @@ PRODUCT_PACKAGES += \
     android.hardware.memtrack-service.mediatek
 
 PRODUCT_COPY_FILES += \
-    frameworks/native/data/etc/android.hardware.opengles.aep.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.opengles.aep.xml
+    frameworks/native/data/etc/android.hardware.opengles.aep.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.opengles.aep.xml \
+    frameworks/native/data/etc/android.software.opengles.deqp.level-2025-03-01.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.software.opengles.deqp.level-2025-03-01.xml \
+    frameworks/native/data/etc/android.software.vulkan.deqp.level-2025-03-01.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.software.vulkan.deqp.level-2025-03-01.xml
 
 PRODUCT_PACKAGES += \
     android.hardware.vulkan.compute-0.prebuilt.xml \
     android.hardware.vulkan.level-1.prebuilt.xml \
-    android.hardware.vulkan.version-1_3.prebuilt.xml \
-    android.software.opengles.deqp.level-2024-03-01.prebuilt.xml \
-    android.software.vulkan.deqp.level-2024-03-01.prebuilt.xml
+    android.hardware.vulkan.version-1_3.prebuilt.xml
 
 # IR
 PRODUCT_PACKAGES += \
@@ -169,12 +167,12 @@ PRODUCT_PACKAGES += \
     android.hardware.biometrics.fingerprint-service.xiaomi \
     libudfpshandler
 
+PRODUCT_PACKAGES += \
+    android.hardware.fingerprint.prebuilt.xml
+
 # Sensors
 PRODUCT_PACKAGES += \
     vendor.xiaomi.hardware.fx.tunnel@1.0.vendor
-
-PRODUCT_COPY_FILES += \
-    frameworks/native/data/etc/android.hardware.fingerprint.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.fingerprint.xml
 
 # IMS
 $(call inherit-product, hardware/lineage/compat/frameworks/compat.mk)
@@ -215,12 +213,11 @@ PRODUCT_COPY_FILES += \
 
 # MM
 PRODUCT_PACKAGES += \
-    init.zram.rc \
     fstab.zram
 
 # NFC
 PRODUCT_PACKAGES += \
-    android.hardware.nfc-service.nxp \
+    android.hardware.nfc2-service.nxp \
     com.android.nfc_extras \
     Tag
 
@@ -246,7 +243,6 @@ PRODUCT_PACKAGES += \
     vendor.mediatek.hardware.mtkpower-service.stub
 
 $(call soong_config_set_bool,libmtkperf_client,powerhalwrap_aidl,true)
-
 PRODUCT_PACKAGES += \
     PowerOffAlarm
 
