@@ -19,9 +19,13 @@ $(call inherit-product, $(SRC_TARGET_DIR)/product/userspace_reboot.mk)
 # Keys
 $(call inherit-product-if-exists, vendor/private/keys/keys.mk)
 
+# Compressed Virtual A/B
+$(call inherit-product, $(SRC_TARGET_DIR)/product/virtual_ab_ota/vabc_features.mk)
+
 # Bootanimation
 TARGET_SCREEN_HEIGHT := 1080
 TARGET_SCREEN_WIDTH := 2400
+TARGET_USES_MURENA_BOOTANIMATION := true
 
 # Security patch level
 VENDOR_SECURITY_PATCH := 2026-12-05
