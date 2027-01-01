@@ -211,10 +211,6 @@ PRODUCT_PACKAGES += \
 PRODUCT_COPY_FILES += \
     $(call find-copy-subdir-files,*,$(LOCAL_PATH)/configs/media/,$(TARGET_COPY_OUT_VENDOR)/etc)
 
-# MM
-PRODUCT_PACKAGES += \
-    fstab.zram
-
 # NFC
 PRODUCT_PACKAGES += \
     android.hardware.nfc2-service.nxp \
@@ -351,6 +347,7 @@ PRODUCT_PACKAGES += \
     init.insmod.mt6789.cfg \
     fstab.mt6789 \
     fstab.mt6789.vendor_ramdisk \
+    fstab.enableswap \
     ueventd.mt6789.rc
 
 # GNSS
