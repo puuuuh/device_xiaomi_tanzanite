@@ -1,25 +1,29 @@
 # MTK platform .rc configure
 
-import /vendor/etc/init/hw/init.connectivity.rc
-import /vendor/etc/init/hw/init.mt6789.usb.rc
+#O6&O7 BUGO6UPW-930 2025/8/22start
+import /product/etc/init/init.hq.ext.rc
+#O6&O7 BUGO6UPW-930 2025/8/22end
+import ${ro.vendor.rc}init.connectivity.rc
+import ${ro.vendor.rc}init.mt6789.usb.rc
 import /vendor/etc/init/hw/init.project.rc
-import /vendor/etc/init/hw/init.volte.rc
-import /vendor/etc/init/hw/init.mal.rc
-import /vendor/etc/init/hw/init.sensors_2_0.rc
-import /vendor/etc/init/hw/init.cgroup.rc
-import /vendor/etc/init/hw/init.fingerprint.rc
-import /vendor/etc/init/hw/init.zram.rc
+import /system_ext/etc/init/hw/init.aee.rc
+import /FWUpgradeInit.rc
+import /vendor/etc/init/hw/init.aee.rc
+import ${ro.vendor.rc}init.volte.rc
+import ${ro.vendor.rc}init.mal.rc
+import ${ro.vendor.rc}${ro.vendor.init.sensor.rc}
+import ${ro.vendor.rc}init.cgroup.rc
 
 #O6 code for HQFEAT-139101 by p-xuan at 20250628 start
 import /vendor/etc/init/nfc-service-tms.rc
+#O6 code for HQFEAT-139101 by p-xuan at 20250628 end
+
 # init.modem.rc must be the LAST rc file because vold.post_fs_data_done is set in it
-import /vendor/etc/init/hw/init.modem.rc
+import ${ro.vendor.rc}init.modem.rc
 # *** DO NOT import the new rc file after this line ***
 
 on early-init
     write /proc/bootprof "INIT:early-init"
-    rm /metadata/boot_log.txt
-    start logger
 
     # initialize vendor.all.modules.ready to 1 here to prevent NOT GKI project blocked
     setprop vendor.all.modules.ready 1
@@ -201,6 +205,12 @@ on post-fs-data
     # Disable watermark boost
     write /proc/sys/vm/watermark_boost_factor 0
 
+    # zram
+    write /sys/block/zram0/comp_algorithm lz4
+    write /proc/sys/vm/page-cluster 3
+    write /proc/sys/vm/swappiness 100
+    write /sys/kernel/mm/swap/vma_ra_enabled true
+
     # boot time fs tune
     write /sys/block/mmcblk0/queue/iostats 0
     write /sys/block/mmcblk0/queue/read_ahead_kb 2048
@@ -210,7 +220,7 @@ on post-fs-data
     write /sys/block/sdc/queue/nr_requests 256
     write /sys/block/dm-0/queue/read_ahead_kb 2048
     write /sys/block/dm-1/queue/read_ahead_kb 2048
-    write /sys/block/dm-2/queue/read_ahead_kb 2048
+    # write /sys/block/dm-2/queue/read_ahead_kb 2048
     write /sys/block/dm-3/queue/read_ahead_kb 2048
     write /sys/block/dm-4/queue/read_ahead_kb 2048
     write /sys/block/dm-5/queue/read_ahead_kb 2048
@@ -746,6 +756,11 @@ on boot
     write /proc/sys/vm/dirty_writeback_centisecs 300
     chmod 0660 /sys/power/autosleep
 
+    # O7 code for BUGO6UPX-3 by yanxiaoqian at 2026.6.8 start
+    chown system system /sys/class/huaqin/interface/hw_info/pcba_config
+    chmod 0664 /sys/class/huaqin/interface/hw_info/pcba_config
+    # O7 code for BUGO6UPX-3 by yanxiaoqian at 2026.6.8 end
+
     chown system system /sys/devices/system/cpu/cpufreq/hotplug/cpu_num_base
     chmod 0660 /sys/devices/system/cpu/cpufreq/hotplug/cpu_num_base
     chown system system /sys/devices/system/cpu/cpufreq/policy0/scaling_governor
@@ -933,6 +948,68 @@ on boot
 #Power Manager
     write /sys/power/pm_freeze_timeout 2000
 
+#Camera second
+    chmod 0660 /dev/camera-sysram
+    chmod 0660 /dev/camera-isp
+    chmod 0660 /dev/camera-mem
+    chmod 0660 /dev/camera-dip
+    chmod 0660 /dev/camera-tsf
+    chmod 0660 /dev/camera-dpe
+    chmod 0660 /dev/camera-mfb
+    chmod 0660 /dev/camera-rsc
+    chmod 0660 /dev/camera-owe
+    chmod 0660 /dev/camera-fdvt
+    chmod 0660 /dev/camera-wpe
+    chmod 0660 /dev/camera-pipemgr
+    chmod 0660 /dev/kd_camera_hw
+    chmod 0660 /dev/seninf
+    chmod 0660 /dev/seninf_n3d
+    chmod 0660 /dev/flashlight
+    chmod 0660 /dev/kd_camera_hw_bus2
+    chmod 0660 /dev/FM50AF
+    chmod 0660 /dev/CAM_CAL_DRV
+    chmod 0660 /dev/MAINAF
+    chmod 0660 /dev/MAIN2AF
+    chmod 0660 /dev/MAIN3AF
+    chmod 0660 /dev/SUBAF
+    chmod 0660 /dev/vpu
+    chmod 0660 /dev/apusys
+    chmod 0660 /dev/mtk_ccd
+
+    chown system camera /dev/camera-sysram
+    chown system camera /dev/camera-isp
+    chown system camera /dev/camera-mem
+    chown system camera /dev/camera-dip
+    chown system camera /dev/camera-dpe
+    chown system camera /dev/camera-mfb
+    chown system camera /dev/camera-rsc
+    chown system camera /dev/camera-owe
+    chown system camera /dev/camera-tsf
+    chown system camera /dev/camera-fdvt
+    chown system camera /dev/camera-wpe
+    chown system camera /dev/camera-pipemgr
+    chown system camera /dev/kd_camera_hw
+    chown system camera /dev/seninf
+    chown system camera /dev/seninf_n3d
+    chown system camera /dev/flashlight
+    chown system camera /dev/kd_camera_hw_bus2
+    chown system camera /dev/FM50AF
+    chown system camera /dev/CAM_CAL_DRV
+    chown system camera /dev/MAINAF
+    chown system camera /dev/MAIN2AF
+    chown system camera /dev/MAIN3AF
+    chown system camera /dev/SUBAF
+    chown system camera /dev/vpu
+    chown system camera /dev/apusys
+    chown system camera /dev/mtk_ccd
+    chown system camera /sys/kernel/debug/mtk_cam_dbg/0/ctrl
+    chown system camera /sys/kernel/debug/mtk_cam_dbg/1/ctrl
+    chown system camera /sys/kernel/debug/mtk_cam_dbg/2/ctrl
+
+    #CCU
+    chmod 0660 /dev/ccu
+    chown system camera /dev/ccu
+
 on property:vold.decrypt=trigger_reset_main
     write /proc/bootprof "INIT:vold.decrypt=trigger_reset_main"
     setprop sys.boot_completed 0
@@ -985,11 +1062,14 @@ on property:sys.boot_completed=1
     write /sys/block/sdc/queue/nr_requests 128
     write /sys/block/dm-0/queue/read_ahead_kb 128
     write /sys/block/dm-1/queue/read_ahead_kb 128
-    write /sys/block/dm-2/queue/read_ahead_kb 128
+    # write /sys/block/dm-2/queue/read_ahead_kb 128
     write /sys/block/dm-3/queue/read_ahead_kb 128
     write /sys/block/dm-4/queue/read_ahead_kb 128
     write /sys/block/dm-5/queue/read_ahead_kb 128
 
+    # zram writeback
+    setprop persist.sys.zram_enabled 1
+    swapon_all /vendor/etc/fstab.enableswap
 
 on property:sys.boot_completed=1
     write /proc/perfmgr/boost_ctrl/cpu_ctrl/boot_freq "-1 -1 -1 -1 -1 -1"
@@ -997,9 +1077,6 @@ on property:sys.boot_completed=1
 
     # stop bootprof
     write /proc/bootprof 0
-
-on property:sys.boot_completed=1
-    restart android-hardware-media-c2-hal
 
 #service dpfd /vendor/bin/dpfd
 #	user root
@@ -1111,6 +1188,10 @@ on property:ro.boot.crash_reason=*
   setprop vendor.minidump.crash_reason ${ro.boot.crash_reason}
 # O6 code for HQ-392308 by p-liwenke at 2024/07/15 end
 
+# FPSGO FBT Game
+on boot
+    insmod /vendor/lib/modules/fpsgo.ko
+
 # VSIM service (vendor OSI)
 service osi /system/bin/osi
     class main
@@ -1178,9 +1259,37 @@ service mi_thermald /system/vendor/bin/mi_thermald
     user root
     group system
     seclabel u:r:mi_thermald:s0
-    disabled
 
-# Reduce Kernel Printk logging
-# https://github.com/nathanzerogarage/android_device_xiaomi_tanzanite/commit/8182ad8e9117d80d60ab83b625ea332c0452f15c
-on early-init
-    write /proc/sys/kernel/printk "4 4 1 7"
+# O7升X code for HQFEAT-457283 by p-guoguozilong at 2026/10/12 start
+# MIUI ADD:SmartFocusIO V1.0
+on boot && property:persist.sys.stability.smartfocusio.v1=on
+    write /sys/block/${dev.mnt.rootdisk.data}/queue/scheduler cpq
+
+on property:persist.sys.stability.smartfocusio.v1=off
+    write /sys/block/${dev.mnt.rootdisk.data}/queue/scheduler none
+# END SmartFocusIO V1.0
+
+# MIUI ADD:SmartFocusIO V3.0
+on boot && property:persist.sys.stability.smartfocusio.v3=on
+    write /proc/mikblockd_enable 1
+
+on property:persist.sys.stability.smartfocusio.v3=off
+    write /proc/mikblockd_enable 0
+# END SmartFocusIO V3.0
+# O7升X code for HQFEAT-457283 by p-guoguozilong at 2026/10/12 end
+
+# O7升X code for HQFEAT-457283 by p-guoguozilong at 2026/10/14 start
+# qos io-scheduler
+on boot && property:persist.sys.stability.smartfocusio.v1=on
+    write /sys/block/${dev.mnt.rootdisk.data}/queue/scheduler cpq
+    mkdir /dev/blkio/vip 0770 root system
+    mkdir /dev/blkio/hipri 0770 root system
+    mkdir /dev/blkio/lowpri 0770 root system
+    mkdir /dev/blkio/limit 0770 root system
+    write /dev/blkio/vip/blkio.cpq.level 0
+    write /dev/blkio/hipri/blkio.cpq.level 1
+    write /dev/blkio/lowpri/blkio.cpq.level 3
+    write /dev/blkio/limit/blkio.cpq.level 4
+on property:persist.sys.stability.smartfocusio.v1=off
+    write /sys/block/${dev.mnt.rootdisk.data}/queue/scheduler mq-deadline
+# O7升X code for HQFEAT-457283 by p-guoguozilong at 2026/10/14 end

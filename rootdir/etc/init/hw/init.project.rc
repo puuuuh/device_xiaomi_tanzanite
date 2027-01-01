@@ -1,14 +1,26 @@
 import /vendor/etc/init/hw/init.mtkgki.rc
-on init
-    setprop ro.boot.hardware.revision ${ro.boot.rsc}
 
+# NFC init start
+import /odm/etc/init/${ro.boot.product.hardware.sku}/nfc2-service-nxp.rc
+import /odm/etc/init/${ro.boot.product.hardware.sku}/android.hardware.secure_element@1.2-service-mediatek.rc
+
+# MTK project .rc configure
+
+on init
     mkdir /mnt/media_rw/usbotg 0700 media_rw media_rw
     mkdir /storage/usbotg 0700 root root
 
 on post-fs-data
-    chown system system /sys/class/touch/touch_dev/palm_sensor
 
-    # Camera
+#O7 code  by liulei at 2025/07/01 start
+#touch
+    chown system system /sys/class/touch/touch_dev/palm_sensor
+#O7 code  by liulei at 2025/07/01 end
+
+#iorap2
+    chown system system /dev/iorap_dev
+
+#Camera
     chmod 0660 /dev/MAINAF
     chown system camera /dev/MAINAF
 
@@ -30,14 +42,12 @@ on post-fs-data
     chmod 0660 /dev/BU64745GWZAF
     chown system camera /dev/BU64745GWZAF
 
-    # SMB
-    chown system system /proc/smb/ScreenComm
-    chmod 0660 /proc/smb/ScreenComm
+# MIUI ADD: Performance_BoostFramework
+    chown system system /sys/module/perf_helper/mimd/mimdtrigger
+# END Performance_BoostFramework
 
-    chmod 0660 /dev/spm
-    chown system system /dev/spm
-
-    # dual calib
+#O7 code modify by chenliwei at 2025/06/18 start
+#dual calib
     mkdir /data/vendor/camera/ 0777 system camera
     chmod 0777 /mnt/vendor/persist/camera/rear_dc_cal_wd.bin
     chmod 0777 /mnt/vendor/persist/camera/rear_dc_cal_wu.bin
@@ -49,16 +59,16 @@ on post-fs-data
     mkdir /mnt/vendor/persist 0777 system camera
     mkdir /mnt/vendor/persist/camera 0777 system camera
     chmod 0777 /vendor/etc/camera/com.xiaomi.dcal.wd.golden
+    chmod 0777 /vendor/etc/camera/com.xiaomi.dcal.wu.golden
+    chmod 0777 /data/vendor/camera/golden_rear_dc_cal_wt.bin
     chmod 0777 /vendor/etc/camera/dualcam_cali_golden_1_1
     chmod 0777 /vendor/etc/camera/dualcam_cali_golden_1_2
     chmod 0777 /vendor/etc/camera/dualcam_cali_golden_2_1
     chmod 0777 /vendor/etc/camera/dualcam_cali_golden_2_2
     chmod 0777 /vendor/etc/camera/dualcam_cali_golden_3_1
     chmod 0777 /vendor/etc/camera/dualcam_cali_golden_3_2
-    chmod 0777 /vendor/etc/camera/com.xiaomi.dcal.wu.golden
-    chmod 0777 /data/vendor/camera/golden_rear_dc_cal_wt.bin
 
-    # intsense bokeh use
+#intsense bokeh use
     mkdir /data/vendor/camera/model 0777 system camera
     mkdir /data/vendor/camera/model/dof_model 0777 system camera
     mkdir /data/vendor/camera/model/rt_model 0777 system camera
@@ -81,44 +91,22 @@ on post-fs-data
     chmod 0666 /data/vendor/camera/model/rt_model/preview_model
     chmod 0666 /data/vendor/camera/model/rt_model/preview_policy
     chmod 0666 /data/vendor/camera/dof_mecp/dof_mecp.bin
-# Touch
-on property:sys.tp.grip_enable=0
-    write /sys/devices/virtual/touch/touch_dev/touch_edge 0
-on property:sys.tp.grip_enable=90
-    write /sys/devices/virtual/touch/touch_dev/touch_edge 1
-on property:sys.tp.grip_enable=270
-    write /sys/devices/virtual/touch/touch_dev/touch_edge 2
+#O7 code modify by chenliwei at 2025/06/18 end
 
-on init
-service fuse_usbotg /system/bin/sdcard -u 1023 -g 1023 -w 1023 -d /mnt/media_rw/usbotg /storage/usbotg
-    class late_start
-    disabled
+#SMB
+    chown system system /proc/smb/ScreenComm
+    chmod 0660 /proc/smb/ScreenComm
 
-on property:vendor.sysctl.tx=0
-    exec /vendor/bin/iwpriv wlan0 driver "SET_PWR_CTRL MySar 2"
-on property:vendor.sysctl.tx=1
-    exec /vendor/bin/iwpriv wlan0 driver "SET_PWR_CTRL MySar 1"
+    chmod 0660 /dev/spm
+    chown system system /dev/spm
 
-service sarcalibration /vendor/bin/sns_sensors_test_and_cal -c 72,3,50000000,0
-    class main
-    user root
-    disabled
-    oneshot
-    group root system
-    seclabel u:r:sardiag:s0
-
-# displayfeature
-on boot
-    chown system system /sys/devices/virtual/mi_display/disp_feature/disp-DSI-0/doze_brightness
-    chmod 0777 /sys/devices/virtual/mi_display/disp_feature/disp-DSI-0/doze_brightness
-    chmod 0777 /sys/class/mi_display/disp-DSI-0/brightness_clone
-    chown system system /sys/class/mi_display/disp-DSI-0/brightness_clone
-    chmod 0777 /dev/mi_display/disp_feature
-    chown system system /dev/mi_display/disp_feature
-    chmod 0777 /sys/class/mi_display/disp-DSI-0/disp_param
+#fingerprint
+    chown system system /dev/xiaomi-fp
+    chmod 0644 /dev/xiaomi-fp
     chown system system /sys/class/mi_display/disp-DSI-0/disp_param
+    chmod 0777 /sys/class/mi_display/disp-DSI-0/disp_param
 
-    # Camera
+#O7 code modify by chenliwei at 2025/06/18 start
     chmod 0660 /dev/MAINAF
     chown system camera /dev/MAINAF
 
@@ -169,16 +157,27 @@ on boot
 
     chmod 0660 /dev/video2
     chown camera system /dev/video2
+#O7 code modify by chenliwei at 2025/06/18 end
 
-# Millet Aurogon
+#O7 code for HQFEAT-104464 by p-chengyu17 at 2025.6.26 start
+on property:sys.tp.grip_enable=0
+    write /sys/devices/virtual/touch/touch_dev/touch_edge 0
+on property:sys.tp.grip_enable=90
+    write /sys/devices/virtual/touch/touch_dev/touch_edge 1
+on property:sys.tp.grip_enable=270
+    write /sys/devices/virtual/touch/touch_dev/touch_edge 2
+#O7 code for HQFEAT-104464 by p-chengyu17 at 2025.6.26 end
+
+
 on init
-    insmod /vendor/lib/modules/millet_core.ko
-    insmod /vendor/lib/modules/binder_gki.ko
-    insmod /vendor/lib/modules/millet_binder.ko
-    insmod /vendor/lib/modules/millet_hs.ko
-    insmod /vendor/lib/modules/millet_pkg.ko
-    insmod /vendor/lib/modules/millet_sig.ko
-    insmod /vendor/lib/modules/millet_oem_cgroup.ko
+    # Refer to http://source.android.com/devices/tech/storage/index.html
+    # It said, "Starting in Android 4.4, multiple external storage devices are surfaced to developers through
+    #           Context.getExternalFilesDirs(), Context.getExternalCacheDirs(), and Context.getObbDirs().
+    #           External storage devices surfaced through these APIs must be a semi-permanent part of the device (such as an SD card slot in a battery compartment).
+    #           Developers expect data stored in these locations to be available over long periods of time."
+    # Therefore, if the target doesn't support sd hot-plugging (Ex: the SD card slot in a battery compartment), we need to export SECONDARY_STORAGE in 'boot' section
+    #
+    # export SECONDARY_STORAGE /storage/sdcard1
 
 # start mmstat
 on property:sys.boot_completed=1
@@ -188,20 +187,151 @@ on property:sys.boot_completed=1
     write /sys/kernel/tracing/instances/mmstat/events/mmstat/enable 1
     write /sys/kernel/tracing/instances/mmstat/tracing_on 1
 
-# charge
-on property:ro.product.name=*
-    write /sys/class/power_supply/battery/product_name ${ro.product.name}
+    write /sys/kernel/mi_wmark/extra_free_kbytes "9653 10 30375"
 
-# NFC
-service vendor.nfc_hal_service /vendor/bin/hw/android.hardware.nfc-service.nxp
-    override
-    class early_hal
-    user nfc
-    group nfc
+#O7 code for HQFEAT-119309 by p-wangyongjian6 at 2025.6.23 start
+on property:vendor.sysctl.tx=0
+    exec /vendor/bin/iwpriv wlan0 driver "SET_PWR_CTRL MySar 2"
+on property:vendor.sysctl.tx=1
+    exec /vendor/bin/iwpriv wlan0 driver "SET_PWR_CTRL MySar 1"
+# O6O7 BUGO7UPW-1476 p-wangyongjian6 2025/10/10 start
+service sarcalibration /vendor/bin/sns_sensors_test_and_cal -c 57,3,50000000,0
+    class main
+    user root
     disabled
+    oneshot
+    group root system
+    seclabel u:r:sardiag:s0
+# O6O7 BUGO7UPW-1476 p-wangyongjian6 2025/10/10 end
+#O7 code for HQFEAT-119309 by p-wangyongjian6 at 2025.6.23 end
 
-on boot && property:ro.boot.product.hardware.sku=tanzanite_e_eea
-    enable vendor.nfc_hal_service
+# charge
+on property:ro.product.vendor.name=*
+    write sys/class/power_supply/battery/product_name ${ro.product.vendor.name}
+on post-fs-data
+# metis
+    chmod 0666 /dev/metis
+    restorecon /dev/metis
+    chown 0666 /sys/module/metis/parameters
+    chmod 0664 /sys/module/metis/parameters/add_rebind_task_lit
+    chmod 0664 /sys/module/metis/parameters/add_rebind_task_mid
+    chmod 0664 /sys/module/metis/parameters/add_rebind_task_big
+    chmod 0664 /sys/module/metis/parameters/del_rebind_task_lit
+    chmod 0664 /sys/module/metis/parameters/del_rebind_task_mid
+    chmod 0664 /sys/module/metis/parameters/del_rebind_task_big
+    chmod 0664 /sys/module/metis/parameters/add_lclus_affinity_uidlist
+    chmod 0664 /sys/module/metis/parameters/del_lclus_affinity_uidlist
+    chmod 0664 /sys/module/metis/parameters/add_mclus_affinity_uidlist
+    chmod 0664 /sys/module/metis/parameters/del_mclus_affinity_uidlist
+    chmod 0664 /sys/module/metis/parameters/add_bclus_affinity_uidlist
+    chmod 0664 /sys/module/metis/parameters/del_bclus_affinity_uidlist
+    chmod 0664 /sys/module/metis/parameters/reset_clus_affinity_uidlist
+    chown root system /sys/module/metis/parameters
+    chown root system /sys/module/metis/parameters/add_rebind_task_lit
+    chown root system /sys/module/metis/parameters/add_rebind_task_mid
+    chown root system /sys/module/metis/parameters/add_rebind_task_big
+    chown root system /sys/module/metis/parameters/del_rebind_task_lit
+    chown root system /sys/module/metis/parameters/del_rebind_task_mid
+    chown root system /sys/module/metis/parameters/del_rebind_task_big
+    chown root system /sys/module/metis/parameters/add_lclus_affinity_uidlist
+    chown root system /sys/module/metis/parameters/del_lclus_affinity_uidlist
+    chown root system /sys/module/metis/parameters/add_mclus_affinity_uidlist
+    chown root system /sys/module/metis/parameters/del_mclus_affinity_uidlist
+    chown root system /sys/module/metis/parameters/add_bclus_affinity_uidlist
+    chown root system /sys/module/metis/parameters/del_bclus_affinity_uidlist
+    chown root system /sys/module/metis/parameters/reset_clus_affinity_uidlist
+    chmod 0666 /dev/metis
+    restorecon /dev/metis
+    chmod 0666 /sys/module/metis/parameters/mi_viptask
+    restorecon /sys/module/metis/parameters/mi_viptask
+    chmod 0666 /sys/module/metis/parameters/mi_viptask_balance
+    restorecon /sys/module/metis/parameters/mi_viptask_balance
+    chmod 0666 /sys/module/metis/parameters/mi_boost_duration
+    restorecon /sys/module/metis/parameters/mi_boost_duration
+    chmod 0666 /sys/class/thermal/thermal_message/boost
+    restorecon /sys/class/thermal/thermal_message/boost
+    chmod 0666 /sys/module/metis/parameters/vip_link_enable
+    restorecon /sys/module/metis/parameters/vip_link_enable
+    chmod 0666 /sys/module/metis/parameters/vip_link_async_binder
+    restorecon /sys/module/metis/parameters/vip_link_async_binder
+    chmod 0666 /sys/module/metis/parameters/mi_fboost_enable
+    restorecon /sys/module/metis/parameters/mi_fboost_enable
+    chmod 0666 /sys/module/metis/parameters/add_mi_viptask_enqueue_boost
+    restorecon /sys/module/metis/parameters/add_mi_viptask_enqueue_boost
+    chmod 0666 /sys/module/metis/parameters/del_mi_viptask_enqueue_boost
+    restorecon /sys/module/metis/parameters/del_mi_viptask_enqueue_boost
+    chmod 0666 /sys/module/metis/parameters/add_mi_viptask_sched_priority
+    restorecon /sys/module/metis/parameters/add_mi_viptask_sched_priority
+    chmod 0666 /sys/module/metis/parameters/del_mi_viptask_sched_priority
+    restorecon /sys/module/metis/parameters/del_mi_viptask_sched_priority
+    chmod 0666 /sys/module/metis/parameters/add_mi_viptask_sched_lit_core
+    restorecon /sys/module/metis/parameters/add_mi_viptask_sched_lit_core
+    chmod 0666 /sys/module/metis/parameters/del_mi_viptask_sched_lit_core
+    restorecon /sys/module/metis/parameters/del_mi_viptask_sched_lit_core
+    chmod 0666 /sys/module/metis/parameters/is_break_enable
+    restorecon /sys/module/metis/parameters/is_break_enable
+    chmod 0777 /sys/module/metis/parameters/minor_window_app
+    restorecon /sys/module/metis/parameters/minor_window_app
+    chmod 0666 /sys/module/metis/parameters/trace_motion_event
+    restorecon /sys/module/metis/parameters/trace_motion_event
+    chown root system /sys/module/metis/parameters/trace_motion_event
+    chmod 0666 /sys/module/metis/parameters/cold_start_app_tgid
+    restorecon /sys/module/metis/parameters/cold_start_app_tgid
+    chmod 0666 /sys/module/metis/parameters/metis_wakeup_enable
+    restorecon /sys/module/metis/parameters/metis_wakeup_enable
+    chmod 0666 /sys/module/metis/parameters/metis_wakeup_task
+    restorecon /sys/module/metis/parameters/metis_wakeup_task
+    chmod 0666 /sys/module/metis/parameters/protect_cs
+    restorecon /sys/module/metis/parameters/protect_cs
+    chmod 0666 /sys/module/metis/parameters/metis_schlat_enable
+    restorecon /sys/module/metis/parameters/metis_schlat_enable
+    chmod 0666 /dev/metis_link
+    restorecon /dev/metis_link
+    chmod 0666 /sys/module/metis/parameters/mi_lock_blocked_pid
+    restorecon /sys/module/metis/parameters/mi_lock_blocked_pid
 
-on boot && property:ro.boot.product.hardware.sku=tanzanite_n_gl
-    enable vendor.nfc_hal_service
+    chmod 0666 /sys/module/metis/parameters/stask_prefer_cluster
+    restorecon /sys/module/metis/parameters/stask_prefer_cluster
+    chmod 0666 /sys/module/metis/parameters/render_prefer_cluster
+    restorecon /sys/module/metis/parameters/render_prefer_cluster
+    chmod 0666 /sys/module/metis/parameters/vip_prefer_cluster
+    restorecon /sys/module/metis/parameters/vip_prefer_cluster
+    chmod 0666 /sys/module/metis/parameters/ip_prefer_cluster
+    restorecon /sys/module/metis/parameters/ip_prefer_cluster
+    chmod 0666 /sys/module/metis/parameters/force_forbidden_walt_lb
+    restorecon /sys/module/metis/parameters/force_forbidden_walt_lb
+    chmod 0666 /sys/module/metis/parameters/force_viptask_select_rq
+    restorecon /sys/module/metis/parameters/force_viptask_select_rq
+    chmod 0666 /sys/module/metis/parameters/force_cluster_sched_enable
+    restorecon /sys/module/metis/parameters/force_cluster_sched_enable
+    chmod 0666 /sys/module/metis/parameters/speed_touch_enable
+    restorecon /sys/module/metis/parameters/speed_touch_enable
+    chown root system /sys/module/metis/parameters/speed_touch_enable
+
+# os-cpu
+    chown root system /dev/xr_perf_actuator
+    chmod 0666 /dev/xr_perf_actuator
+    chown root system /dev/xr_fbt
+    chmod 0666 /dev/xr_fbt
+
+on init
+    insmod /vendor/lib/modules/millet_core.ko
+    insmod /vendor/lib/modules/binder_gki.ko
+    insmod /vendor/lib/modules/millet_binder.ko
+    insmod /vendor/lib/modules/millet_hs.ko
+    insmod /vendor/lib/modules/millet_pkg.ko
+    insmod /vendor/lib/modules/millet_sig.ko
+    insmod /vendor/lib/modules/millet_oem_cgroup.ko
+
+
+# MIUI ADD:SmartFocusIO V1.0
+on boot && property:persist.sys.stability.smartfocusio.v1=on
+    write /sys/block/${dev.mnt.rootdisk.data}/queue/scheduler cpq
+    mkdir /dev/blkio/vip 0770 root system
+    mkdir /dev/blkio/hipri 0770 root system
+    mkdir /dev/blkio/lowpri 0770 root system
+    mkdir /dev/blkio/limit 0770 root system
+    write /dev/blkio/vip/blkio.cpq.level 0
+    write /dev/blkio/hipri/blkio.cpq.level 1
+    write /dev/blkio/lowpri/blkio.cpq.level 3
+    write /dev/blkio/limit/blkio.cpq.level 4

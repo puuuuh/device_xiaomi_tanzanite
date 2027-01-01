@@ -337,18 +337,18 @@ PRODUCT_COPY_FILES += \
 # Init scripts
 PRODUCT_PACKAGES += \
     init.insmod.sh \
-    init.insmod.mtk.cfg \
-    init.connectivity.rc \
-    init_connectivity.rc \
+    init.aee.rc \
+    init.cgroup.rc \
     init.connectivity.common.rc \
-    init.fingerprint.rc \
+    init.connectivity.rc \
     init.modem.rc \
     init.mt6789.rc \
-    init.mt6789.power.rc \
+    init.mt6789.usb.rc \
     init.mtkgki.rc \
     init.project.rc \
     init.sensor_2_0.rc \
-    init.recovery.usb.rc \
+    init_connectivity.rc \
+    init.insmod.mt6789.cfg \
     fstab.mt6789 \
     fstab.mt6789.vendor_ramdisk \
     ueventd.mt6789.rc

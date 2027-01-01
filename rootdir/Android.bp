@@ -38,14 +38,28 @@ sh_binary {
 }
 
 prebuilt_etc {
-    name: "init.insmod.mtk.cfg",
-    src: "etc/init.insmod.mtk.cfg",
+    name: "init.insmod.mt6789.cfg",
+    src: "etc/init.insmod.mt6789.cfg",
     vendor: true
 }
 
 prebuilt_etc {
-    name: "init.zram.rc",
-    src: "etc/init/hw/init.zram.rc",
+    name: "init.aee.rc",
+    src: "etc/init/hw/init.aee.rc",
+    sub_dir: "init/hw",
+    vendor: true,
+}
+
+prebuilt_etc {
+    name: "init.cgroup.rc",
+    src: "etc/init/hw/init.cgroup.rc",
+    sub_dir: "init/hw",
+    vendor: true,
+}
+
+prebuilt_etc {
+    name: "init.connectivity.common.rc",
+    src: "etc/init/hw/init.connectivity.common.rc",
     sub_dir: "init/hw",
     vendor: true,
 }
@@ -54,68 +68,47 @@ prebuilt_etc {
     name: "init.connectivity.rc",
     src: "etc/init/hw/init.connectivity.rc",
     sub_dir: "init/hw",
-    vendor: true
-}
-
-prebuilt_etc {
-    name: "init_connectivity.rc",
-    src: "etc/init/hw/init_connectivity.rc",
-    sub_dir: "init/hw",
-    vendor: true
-}
-
-prebuilt_etc {
-    name: "init.connectivity.common.rc",
-    src: "etc/init/hw/init.connectivity.common.rc",
-    sub_dir: "init/hw",
-    vendor: true
-}
-
-prebuilt_etc {
-    name: "init.fingerprint.rc",
-    src: "etc/init/hw/init.fingerprint.rc",
-    sub_dir: "init/hw",
-    vendor: true
+    vendor: true,
 }
 
 prebuilt_etc {
     name: "init.modem.rc",
     src: "etc/init/hw/init.modem.rc",
     sub_dir: "init/hw",
-    vendor: true
+    vendor: true,
 }
 
 prebuilt_etc {
     name: "init.mt6789.rc",
     src: "etc/init/hw/init.mt6789.rc",
     sub_dir: "init/hw",
-    vendor: true
-}
-
-prebuilt_etc {
-    name: "init.mt6789.power.rc",
-    src: "etc/init/hw/init.mt6789.power.rc",
-    sub_dir: "init/hw",
-    vendor: true
+    vendor: true,
 }
 
 prebuilt_etc {
     name: "init.mtkgki.rc",
     src: "etc/init/hw/init.mtkgki.rc",
     sub_dir: "init/hw",
-    vendor: true
+    vendor: true,
 }
 
 prebuilt_etc {
     name: "init.project.rc",
     src: "etc/init/hw/init.project.rc",
     sub_dir: "init/hw",
-    vendor: true
+    vendor: true,
 }
 
 prebuilt_etc {
     name: "init.sensor_2_0.rc",
     src: "etc/init/hw/init.sensor_2_0.rc",
     sub_dir: "init/hw",
-    vendor: true
+    vendor: true,
+}
+
+prebuilt_etc {
+    name: "init_connectivity.rc",
+    src: "etc/init/hw/init_connectivity.rc",
+    sub_dir: "init/hw",
+    vendor: true,
 }
