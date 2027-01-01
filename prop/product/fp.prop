@@ -1,0 +1,27 @@
+ro.product.product.brand=Xiaomi
+ro.product.product.device=missi
+ro.product.product.manufacturer=unknown
+ro.product.product.model=miproduct
+ro.product.product.name=miproduct_tanzanite
+ro.product.build.date=Wed Dec  2 23:57:38 CST 2026
+ro.product.build.date.utc=1796227058
+ro.product.build.fingerprint=Xiaomi/tanzanite/missi:17/CP2A.260605.016/OS4.0.1.0.XOGMIXM:user/release-keys
+ro.product.build.uuid=gJUA1dPsxlk0kshvY4JuUbbgpd6MxNSDe_UlSzSA6Qg
+ro.product.build.version.incremental=OS4.0.1.0.XOGMIXM
+####################################
+# from gen_build_prop.py:generate_build_info
+####################################
+# begin build properties
+ro.build.uuid=gJUA1dPsxlk0kshvY4JuUbbgpd6MxNSDe_UlSzSA6Qg
+ro.build.version.incremental=OS4.0.1.0.XOGMIXM
+ro.build.version.min_supported_target_sdk=28
+ro.build.date=Wed Dec  2 23:57:38 CST 2026
+ro.build.date.utc=1796227058
+ro.build.type=user
+ro.build.user=builder
+ro.build.host=pangu-build-component-system-739906-qj9ft-n6k49-1lrdr
+ro.build.tags=release-keys
+ro.build.flavor=miproduct_tanzanite-user
+# Do not try to parse description or thumbprint
+ro.build.description=tanzanite-user 17 CP2A.260605.016 OS4.0.1.0.XOGMIXM release-keys
+# end build properties

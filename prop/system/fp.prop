@@ -1,0 +1,32 @@
+####################################
+# from generate-common-build-props
+# These properties identify this partition image.
+####################################
+ro.product.system.brand=Xiaomi
+ro.product.system.device=missi
+ro.product.system.manufacturer=Xiaomi
+ro.product.system.model=missi
+ro.product.system.name=missi
+ro.system.build.date=Wed Dec  2 23:56:26 CST 2026
+ro.system.build.date.utc=1796226986
+ro.system.build.fingerprint=Xiaomi/missi/missi:17/CP2A.260605.016/OS4.0.1.0.XOGMIXM:user/release-keys
+ro.system.build.uuid=UNLkxbrWAX2wQ2yKzoTGGp-trsBtKrRhRlQ9z4IXH4s
+ro.system.build.version.incremental=OS4.0.1.0.XOGMIXM
+####################################
+# from gen_build_prop.py:generate_build_info
+####################################
+# begin build properties
+ro.build.id=CP2A.260605.016
+ro.build.uuid=UNLkxbrWAX2wQ2yKzoTGGp-trsBtKrRhRlQ9z4IXH4s
+ro.build.display.id=CP2A.260605.016
+ro.build.version.incremental=OS4.0.1.0.XOGMIXM
+ro.build.date=Wed Dec  2 23:56:26 CST 2026
+ro.build.date.utc=1796226986
+ro.build.user=builder
+ro.build.host=pangu-build-component-system-739906-qj9ft-n6k49-1lrdr
+ro.build.tags=release-keys
+ro.build.flavor=missi-user
+ro.wifi.channels=
+# Do not try to parse description or thumbprint
+ro.build.description=missi-user 17 CP2A.260605.016 OS4.0.1.0.XOGMIXM release-keys
+# end build properties

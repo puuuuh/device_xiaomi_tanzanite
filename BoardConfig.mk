@@ -54,7 +54,7 @@ BOARD_VENDOR_RAMDISK_FRAGMENTS := dlkm
 BOARD_VENDOR_RAMDISK_FRAGMENT.dlkm.MKBOOTIMG_ARGS := --ramdisk_type RECOVERY
 BOARD_VENDOR_RAMDISK_FRAGMENT.dlkm.PREBUILT := $(DEVICE_PATH)/empty/original_vendor_ramdisk01.lz4
 
-BOARD_KERNEL_CMDLINE += bootopt=64S3,32N2,64N2
+BOARD_KERNEL_CMDLINE += bootopt=64S3,32N2,64N2 fenrir=true
 BOARD_BOOTCONFIG := androidboot.serialconsole=0
 
 BOARD_KERNEL_PAGESIZE := 4096
@@ -145,8 +145,11 @@ TARGET_USERIMAGES_USE_F2FS := true
 TARGET_SCREEN_DENSITY := 420
 
 # Properties
+BUILD_BROKEN_DUP_SYSPROP := true
 TARGET_SYSTEM_PROP += $(DEVICE_PATH)/prop/system/build.prop
-TARGET_PRODUCT_PROP += $(DEVICE_PATH)/prop/product/build.prop
+# TARGET_SYSTEM_PROP += $(DEVICE_PATH)/prop/system/fp.prop
+# TARGET_PRODUCT_PROP += $(DEVICE_PATH)/prop/product/fp.prop
+TARGET_ODM_PROP += $(DEVICE_PATH)/prop/odm/build.prop
 TARGET_VENDOR_PROP += $(DEVICE_PATH)/prop/vendor/build.prop
 
 # Android Verified Boot
