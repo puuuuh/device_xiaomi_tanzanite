@@ -6,5 +6,3 @@ vendor.xiaomi.sensor.citsensorservice.ICitSensorService/default          u:objec
 # Dolby
 android.hardware.media.c2.IComponentStore/default9    u:object_r:hal_codec2_service:s0
 vendor.dolby.dms.IDms/default                         u:object_r:hal_aidl_dms_service:s0
-
-android.media.audio.IHalAdapterVendorExtension/default u:object_r:audio_vendor_parameter_parser_service:s0
