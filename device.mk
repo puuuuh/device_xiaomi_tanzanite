@@ -258,7 +258,7 @@ PRODUCT_COPY_FILES += \
 PRODUCT_SYSTEM_SERVER_DEBUG_INFO := false
 
 PRODUCT_PACKAGES += \
-    android.hardware.sensors-service.multihal:64 \
+    android.hardware.sensors-service.xiaomi-multihal:64 \
     sensors.xiaomi.v2
 
 PRODUCT_COPY_FILES += \
@@ -380,7 +380,8 @@ include $(LOCAL_PATH)/vendor_logtag.mk
 
 # Sku properties
 PRODUCT_COPY_FILES += \
-    $(call find-copy-subdir-files,build_*,$(LOCAL_PATH)/prop/vendor/,$(TARGET_COPY_OUT_VENDOR)/etc/)
+    $(call find-copy-subdir-files,build_*,$(LOCAL_PATH)/prop/vendor/etc/,$(TARGET_COPY_OUT_VENDOR)/etc/) \
+    $(call find-copy-subdir-files,build_*,$(LOCAL_PATH)/prop/odm/etc/,$(TARGET_COPY_OUT_ODM)/etc/)
 
 # Soong namespaces
 PRODUCT_SOONG_NAMESPACES += \
