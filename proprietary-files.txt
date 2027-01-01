@@ -1571,7 +1571,6 @@ vendor/etc/vintf/manifest/vendor.xiaomi.hardware.displayfeature_aidl-service.xml
 vendor/lib64/hw/displayfeature.default.so
 vendor/lib64/libdisplayfeature.so
 vendor/lib64/libdisplayfeatureservice.so
-vendor/lib64/vendor.xiaomi.hardware.displayfeature_aidl-V2-ndk.so
 vendor/lib64/libmiSensorCtrl.so
 vendor/lib64/libvideomode.so
 vendor/lib64/libpaperMode.so
@@ -1759,9 +1758,6 @@ vendor/lib64/vendor.mediatek.hardware.neuropilot.agent-V1-ndk.so
 vendor/lib64/vendor.mediatek.hardware.neuropilot.neuronservice-V1-ndk.so
 
 # NFC
-odm/etc/init/tanzanite_e_eea/nfc2-service-nxp.rc:vendor/etc/init/tanzanite_e_eea/nfc2-service-nxp.rc
-odm/etc/init/tanzanite_n_gl/nfc2-service-nxp.rc:vendor/etc/init/tanzanite_n_gl/nfc2-service-nxp.rc
-odm/etc/vintf/manifest_tanzanite_e_eea.xml:vendor/etc/vintf/nfc_manifest.xml
 vendor/etc/init/init.miodm_tanzanite.nfc.rc
 vendor/etc/libnfc-nci.conf
 vendor/etc/libnfc-nxp.conf
