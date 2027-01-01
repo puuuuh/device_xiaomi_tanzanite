@@ -43,6 +43,14 @@
       "Type": "COMPONENT"
     },
     {
+      "Name": "brightness0-clone",
+      "Type": "COMPONENT"
+    },
+    {
+      "Name": "flashlight_cooler",
+      "Type": "COMPONENT"
+    },
+    {
       "Name": "mutt-pa1",
       "Type": "MODEM"
     }
