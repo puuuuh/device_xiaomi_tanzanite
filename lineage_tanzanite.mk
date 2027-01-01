@@ -17,8 +17,8 @@ $(call inherit-product, device/xiaomi/tanzanite/device.mk)
 PRODUCT_DEVICE := tanzanite
 PRODUCT_NAME := lineage_tanzanite
 PRODUCT_BRAND := Redmi
-PRODUCT_MODEL := Pixel 9
-PRODUCT_MANUFACTURER := Google
+PRODUCT_MODEL := 24117RN76O
+PRODUCT_MANUFACTURER := Xiaomi
 
 PRODUCT_SYSTEM_NAME := tanzanite_n_global
 PRODUCT_SYSTEM_DEVICE := tanzanite
@@ -26,7 +26,8 @@ PRODUCT_SYSTEM_DEVICE := tanzanite
 PRODUCT_GMS_CLIENTID_BASE := android-xiaomi
 
 PRODUCT_BUILD_PROP_OVERRIDES += \
-    BuildFingerprint="google/tokay_beta/tokay:CANARY/ZP11.261120.006/17159518:user/release-keys" \
+    BuildFingerprint="Redmi/tanzanite_global/tanzanite:17/CP2A.260605.016/OS4.0.1.0.XOGMIXM:user/release-keys" \
+    BuildDesc="missi-user 17 CP2A.260605.016 OS4.0.1.0.XOGMIXM release-keys" \
     DeviceName=$(PRODUCT_SYSTEM_DEVICE) \
     DeviceProduct=$(PRODUCT_SYSTEM_NAME) \
     SystemDevice=$(PRODUCT_SYSTEM_DEVICE) \
